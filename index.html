@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proprius Technologies · Practice software your firm owns</title>
+<meta name="description" content="Practice management software for Nigerian accounting and law firms, built around how your firm works and owned by your firm from day one.">
+<style>
+:root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --brand:#0f766e; --brand2:#115e59; --accent:#f59e0b; }
+* { box-sizing:border-box }
+body { margin:0; font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fff }
+a { color:var(--brand) }
+.wrap { max-width:1100px; margin:0 auto; padding:0 24px }
+header.top { position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5 }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px }
+.logo { font-weight:800; font-size:20px; color:var(--ink); text-decoration:none; letter-spacing:-.01em }
+.logo span { color:var(--brand) }
+nav a { margin-left:22px; color:var(--muted); text-decoration:none; font-size:15px }
+nav a.cta { color:#fff; background:var(--brand); padding:8px 16px; border-radius:8px }
+.hero { background:linear-gradient(160deg,#ecfdf5 0%,#f8fafc 60%); padding:88px 0 72px }
+.hero h1 { font-size:46px; line-height:1.12; margin:0 0 18px; letter-spacing:-.02em; max-width:820px }
+.hero p.lead { font-size:20px; color:var(--muted); max-width:720px; margin:0 0 28px }
+.btn { display:inline-block; padding:13px 22px; border-radius:10px; text-decoration:none; font-weight:600; margin:0 10px 10px 0 }
+.btn.primary { background:var(--brand); color:#fff } .btn.primary:hover { background:var(--brand2) }
+.btn.ghost { border:1px solid var(--line); color:var(--ink); background:#fff }
+section { padding:72px 0 }
+section.alt { background:var(--bg) }
+h2 { font-size:32px; margin:0 0 10px; letter-spacing:-.01em }
+.sub { color:var(--muted); max-width:760px; margin:0 0 36px }
+.grid { display:grid; gap:20px }
+.g3 { grid-template-columns:repeat(3,1fr) } .g2 { grid-template-columns:repeat(2,1fr) }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px }
+.card h3 { margin:0 0 8px; font-size:19px }
+.card p { margin:0; color:var(--muted); font-size:16px }
+.product { border-top:4px solid var(--brand) }
+.product.law { border-top-color:#1e3a8a }
+.product ul { padding-left:20px; margin:12px 0 0; color:var(--muted); font-size:16px }
+.product li { margin:6px 0 }
+video { width:100%; border-radius:12px; border:1px solid var(--line); background:#000 }
+.vcap { font-size:14px; color:var(--muted); margin-top:8px }
+.steps { counter-reset:s } .step { position:relative; padding-left:56px }
+.step::before { counter-increment:s; content:counter(s); position:absolute; left:20px; top:22px; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center }
+.price { font-size:28px; font-weight:800; margin:6px 0 }
+.contact { background:var(--ink); color:#e2e8f0 }
+.contact h2 { color:#fff } .contact .sub { color:#cbd5e1 }
+.contact .card { background:#1e293b; border-color:#334155 } .contact .card p, .contact .card h3 { color:#e2e8f0 }
+.contact a { color:#5eead4 }
+footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px solid var(--line) }
+@media (max-width:860px){ .g3,.g2 { grid-template-columns:1fr } .hero h1 { font-size:34px } nav a:not(.cta) { display:none } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Proprius<span>.</span></a>
+  <nav><a href="#products">Products</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a class="cta" href="#contact">Book a demo</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Practice software your firm owns, built around how your firm works.</h1>
+  <p class="lead">Proprius Technologies builds practice management systems for Nigerian accounting and law firms. We start from a working foundation, tailor it to your workflows, and hand you the software, the data and the hosting account in your firm's name from the first day.</p>
+  <a class="btn primary" href="#contact">Book a 15-minute demo</a><a class="btn ghost" href="#demos">Watch the walkthroughs</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Why firms choose to own their system</h2>
+  <p class="sub">Most practice software is rented per user, billed in dollars and shaped for firms abroad. Ours is priced in naira, covers your whole firm, and changes whenever your partners ask.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Yours from day one</h3><p>The code, the database and the hosting account are registered to your firm. Leave with 30 days' notice and keep everything.</p></div>
+    <div class="card"><h3>Flat naira pricing</h3><p>One price for the whole firm, with no charge per user and no dollar billing. Hosting is billed at cost in your name.</p></div>
+    <div class="card"><h3>Built for Nigerian practice</h3><p>NRS, state IRS and CAC filing calendars, court diaries for Nigerian courts, WhatsApp document chasing, and naira invoicing with VAT and WHT.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="products"><div class="wrap">
+  <h2>Two products, one approach</h2>
+  <p class="sub">Each firm runs its own isolated copy. Features are switched on when your partners are ready, so staff see no change until you decide.</p>
+  <div class="grid g2">
+    <div class="card product">
+      <h3>For accounting and audit firms</h3>
+      <p>Deadlines, client documents, calculations and audits in one place.</p>
+      <ul>
+        <li>Client-first deadlines: set the year-end and registrations, confirm the suggested filings, and work is created for every period</li>
+        <li>Document requests on WhatsApp and email, with automatic reminders until the client uploads</li>
+        <li>Figures read from PDFs, photos and spreadsheets, with each figure linked to the words it came from</li>
+        <li>Bank statements and schedules read into editable tables, with checks that catch broken balances and wrong totals</li>
+        <li>VAT, WHT, PAYE and company income tax worksheets written like Excel formulas, each rate shown with its legal source</li>
+        <li>Second-person approval, return packs laid out for filing, and covering letters drafted from approved figures</li>
+        <li>Draft financial statements from a trial balance, audit materiality, and full audit engagements with teams, stages, sign-offs and review notes</li>
+      </ul>
+    </div>
+    <div class="card product law">
+      <h3>For law firms and chambers</h3>
+      <p>Court diary, conflicts, billing and client trust money under control.</p>
+      <ul>
+        <li>Court diary covering 32 Nigerian courts and divisions, with double-booking alerts and calendar sync to phones and Outlook</li>
+        <li>Procedural deadline rules that count from the right event</li>
+        <li>Mandatory conflict checks across parties, RC numbers, TINs and directors, with printable clearance certificates</li>
+        <li>Chinese walls enforced by the system, so walled staff cannot open the matter</li>
+        <li>Fee notes that separate professional fees (VAT and WHT) from disbursements, in naira or dollars</li>
+        <li>Separate client trust ledgers that cannot go overdrawn, with printable statements</li>
+        <li>Precedents exported to Word, KYC document chasing on WhatsApp, and NBA stamp and practising-fee reminders</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <h2>See them in use</h2>
+  <p class="sub">Both walkthroughs use fictional firms and clients.</p>
+  <div class="grid g2">
+    <div><video controls preload="none" poster="media/accounting-poster.jpg"><source src="media/accounting-walkthrough.mp4" type="video/mp4"></video>
+      <p class="vcap">Accounting: an accountant's month, from client documents to an approved VAT return and an audit file (11 minutes)</p></div>
+    <div><video controls preload="none" poster="media/law-poster.jpg"><source src="media/law-walkthrough.mp4" type="video/mp4"></video>
+      <p class="vcap">Law: a managing partner's morning, from the court diary to conflicts, fee notes and trust money (5 minutes)</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+  <h2>How we start</h2>
+  <p class="sub">Nothing your team uses today has to be switched off. Staff run the system alongside Excel, WhatsApp and email while we tailor it.</p>
+  <div class="grid g3 steps">
+    <div class="card step"><h3>Setup week</h3><p>Your own isolated system with your letterhead, staff accounts, two-factor sign-in and imported clients. We confirm your calendar and train your team.</p></div>
+    <div class="card step"><h3>Eight-week pilot</h3><p>Your team uses it on live work. We build the schedules, templates and reports your partners ask for, matched to your own workbooks.</p></div>
+    <div class="card step"><h3>Review</h3><p>We compare overdue work and time spent chasing documents with how things ran before, and your firm decides how to continue.</p></div>
+  </div>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <h2>Client confidentiality comes first</h2>
+  <p class="sub">Designed for ICAN and NBA professional standards and the Nigeria Data Protection Act.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Isolated per firm</h3><p>Your own database, file storage and server. Client data is never pooled with another firm's.</p></div>
+    <div class="card"><h3>Read on your server</h3><p>Documents are read locally. Nothing goes to an outside AI service unless your partners switch that on in writing.</p></div>
+    <div class="card"><h3>Access by client</h3><p>Staff see only the clients they are assigned to, and every access change needs a second administrator.</p></div>
+    <div class="card"><h3>Two-factor sign-in</h3><p>Authenticator-app codes, encrypted connections and automatic sign-out when idle.</p></div>
+    <div class="card"><h3>Virus-scanned uploads</h3><p>Every client file is held in quarantine and scanned before anyone can open it.</p></div>
+    <div class="card"><h3>Permanent record</h3><p>Uploads, access changes, approvals and sign-offs are logged with who and when, and cannot be edited.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="sub">One flat naira price for the whole firm, however many staff you add.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Setup and import</h3><div class="price">from ₦1,500,000</div><p>One-off, by firm size. Covers importing clients, confirming deadlines and templates, the features agreed for setup week, and staff training.</p></div>
+    <div class="card"><h3>Essential Care</h3><div class="price">from ₦150,000/mo</div><p>Security updates, daily encrypted backups, rule updates when Nigerian law or guidance changes, and office-hours support.</p></div>
+    <div class="card"><h3>Care + Changes</h3><div class="price">from ₦300,000/mo</div><p>Everything in Essential Care, plus new reports, templates and changes your partners request each month.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Talk to the founders who build it</h2>
+  <p class="sub">Book a 15-minute demo on your own firm's workflow. When something needs changing, you speak directly to us.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Pearse Jim, co-founder</h3><p>Builds and maintains your system.<br><a href="tel:+2349060041736">+234 906 004 1736</a> · <a href="https://wa.me/2349060041736">WhatsApp</a><br><a href="mailto:pearsejim01@gmail.com">pearsejim01@gmail.com</a></p></div>
+    <div class="card"><h3>Joshua Adekunle, co-founder</h3><p>Leads setup, training and day-to-day support.<br><a href="tel:+2347082164452">+234 708 216 4452</a> · <a href="https://wa.me/2347082164452">WhatsApp</a><br><a href="mailto:adekunlejoshua501@gmail.com">adekunlejoshua501@gmail.com</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Proprius Technologies · Lagos, Nigeria</div></footer>
+</body>
+</html>
