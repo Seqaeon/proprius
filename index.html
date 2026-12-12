@@ -44,7 +44,8 @@
   </div>
 </div></div>
 <section id="why"><div class="wrap">
-  <div class="intro"><h2>Build to Own.</h2>
+  <div class="intro"><div><h2>Build to Own.</h2>
+    <button class="play-logo" type="button" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the weaverbird build our mark</button></div>
   <p class="sub">A weaverbird builds its home strand by strand. Our work starts the same way, with the details of your business. You can change what we build, maintain it yourself or hand it to another team.</p></div>
   <div class="grid g3">
     <div class="card"><h3>One fee for your team</h3><p>You pay once to build and a flat monthly fee to maintain, however many people you add. Hosting is billed at cost in your name.</p></div>
@@ -146,8 +147,21 @@
 </div></section>
 
 </main>
+<dialog id="film" aria-label="The Proprius weaverbird">
+  <form method="dialog"><button autofocus>Close ×</button></form>
+  <video controls playsinline preload="none" aria-label="The nest forms a P. A golden weaverbird lands above it, revealing Proprius. Yours by Design. Yours, Down to the Source." src="brand/proprius-intro.mp4"></video>
+</dialog>
 <footer><div class="wrap"><a href="#top"><img src="brand/proprius-lockup-primary.svg" alt="Proprius. Yours by Design."></a><span>© 2026 Proprius Technologies · Nigeria</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
+const film=document.querySelector('#film');
+const clip=film.querySelector('video');
+document.querySelector('.play-logo').onclick=()=>{
+  film.showModal();
+  clip.currentTime=0;
+  clip.play().catch(()=>{ /* Native controls remain available. */ });
+};
+film.addEventListener('close',()=>clip.pause());
+film.onclick=e=>{if(e.target===film)film.close()};
 const button=document.querySelector('#toggle');
 function menu(open){
   button.setAttribute('aria-expanded',String(open));

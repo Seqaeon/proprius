@@ -105,3 +105,11 @@ h1 em{margin-left:.06em}
  .logo:is(:hover,:focus-visible) #weaver{animation:peck .86s ease-in-out}
  @keyframes peck{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}55%{transform:rotate(2deg)}77%{transform:rotate(-6deg)}}
 }
+.play-logo,#film button{display:inline-flex;align-items:center;gap:10px;background:none;color:var(--paper);border:0;cursor:pointer;font:700 14px/1.5 Jakarta,Arial,sans-serif;padding:12px 0}
+.play-logo{margin-top:13px;text-align:left}
+.play-logo span{color:var(--gold)}
+.play-logo:hover,#film button:hover{text-decoration:underline;text-underline-offset:4px}
+#film{width:min(860px,93vw);border:0;background:var(--deep);border-radius:18px;padding:0 16px 16px}
+#film::backdrop{background:#071921c9}
+#film form{text-align:right}
+#film video{max-height:74vh}
