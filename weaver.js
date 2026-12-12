@@ -26,7 +26,16 @@
   const nest=layer(510,382,627,872,'M757 425L831 391L860 388L885 394L911 401L926 395L966 392L949 446L1103 674L1130 1254H510V819L566 770L574 746L576 677Z');
   const bird=layer(558,140,648,402,'M666 159L795 143L907 182L981 241L1019 277L1106 319L1206 512L1194 542L1099 511L992 419L971 390L936 392L913 405L898 403L889 392L862 389L735 358L685 318L653 288Z');
   const head=layer(560,146,240,229,'M560 158H726Q819 253 703 317L664 331L635 352L603 371L565 344Z');
-  const duration = 60;
+  // Keep the 17 reed paths on their original choreography timeline.
+  // Reserve a second for each flight. Idle motion runs in real seconds.
+  const buildSeconds=10;
+  function buildPhase(seconds){
+    if(seconds<1.5)return seconds*6;
+    if(seconds<2.5)return 9+(seconds-1.5)*3;
+    if(seconds<7.5)return 12+(seconds-2.5)*7.2;
+    if(seconds<8.5)return 48+(seconds-7.5)*3;
+    return 51+(seconds-8.5)*6;
+  }
   const mix = (a,b,f) => a + (b-a)*f;
   const ease = (a,b,t) => {
     const f=Math.max(0,Math.min(1,(t-a)/(b-a)));
@@ -167,14 +176,14 @@
   function pose(t){
     const i=Math.min(16,Math.max(0,reeds.findLastIndex(r=>r.start<=t)));
     const s=t-reeds[i].start;
-    const tug=bump(s,.68,.68)+.63*bump(s,1.55,.46);
-    const tuck=bump(s,2.32,.65)+.48*bump(s,1.12,.32);
+    const tug=.52*bump(s,.85,.85);
+    const tuck=.67*bump(s,2.05,.95);
     const side=t>=10.35 && t<49.45;
     let p={...perch};
     if(side){
       const k=Math.min(14,Math.max(3,i));
       p=sidePose(k);
-      if(k<14)p=blend(p,sidePose(k+1),ease(2.4,3,s));
+      if(k<14)p=blend(p,sidePose(k+1),ease(.72,3,s));
       // Keep the belly close to the surface on the lower courses.
       const minX=427+.001*(895-p.y)**2;
       p.x=Math.max(p.x,minX);
@@ -184,8 +193,8 @@
       p.angle+=tug*8-tuck*2;
       p.nod+=tug*12-tuck*5;
     }else{
-      p.angle=1.9*Math.sin(t*4)+10*tug-24*tuck;
-      p.nod=9*tug-12*tuck+5*bump(t,58.5,.8);
+      p.angle=1.5*Math.sin(t*.7)+10*tug-24*tuck;
+      p.nod=9*tug-12*tuck;
     }
     // Two short flights with separate takeoff, glide and landing arcs.
     const flight=t>=9&&t<12 || t>=48&&t<51;
@@ -210,7 +219,7 @@
       }
       p.fold=(t<10.35||t>=48&&t<49.45) ? ease(0,.13,u) : ease(1,.87,u);
       p.flap=Math.sin(Math.PI*u)**.6;
-      p.y+=p.flap*11*Math.sin(11*tau*t);
+      p.y+=p.flap*11*Math.sin(11*tau*t/3);
     }
     p.side=side;
     p.blink=Math.max(bump(s,.9,.105),bump(s,2.42,.095),bump(t,58.29,.11));
@@ -326,7 +335,7 @@
       const point=r.points[j];
       const weight=v**(1+3*tight);
       const slack=Math.sin(v*Math.PI)*bow*jerk;
-      const x=point.x+dx*held*weight-slack*(.82+.18*Math.sin(5*v+t*4));
+      const x=point.x+dx*held*weight-slack*(.82+.18*Math.sin(5*v+t*.6));
       const room=Math.min(1,(1240-point.y)/190);
       const y=point.y+dy*held*weight+slack*room*(.26-.34*Math.cos(v*tau));
       curve.lineTo(x,y);
@@ -340,9 +349,29 @@
     stroke(curve,ink[1],width*.22);
     stroke(curve,ink[0],width*.08);
   }
-  function draw(t) {
-    const p=pose(t);
-    const sway=rad*(1.1*Math.sin(t*3-.6)+.66*Math.sin(t*5.5));
+  function resting(seconds){
+    const t=seconds%8, wave=tau*t/8;
+    const pulse=(at,span)=>bump(t,at,span);
+    const gather=pulse(.66,.66)+.72*pulse(2.58,.56)+.81*pulse(5.55,.82);
+    const pull=pulse(1.53,.81)+.72*pulse(3.34,.65)+pulse(6.46,.9);
+    const look=pulse(4.25,.85);
+    return {...perch, wave, taut:pull-.6*gather,
+      angle:1.7*Math.sin(3*wave)-9*gather+11*pull+4*look,
+      nod:-6*gather+8*pull+10*look,
+      sway:rad*(1.32*Math.sin(wave*3-.6)+1.15*pulse(1.95,1.05)
+        -.7*pulse(3.1,.75)+1.5*pulse(6.85,.88)),
+      blink:Math.max(pulse(.73,.115),pulse(3.95,.105),pulse(5.46,.106),pulse(7.34,.12))};
+  }
+  function draw(seconds) {
+    const t=buildPhase(Math.min(buildSeconds,seconds));
+    const idle=resting(Math.max(0,seconds-buildSeconds));
+    const settle=ease(9.55,buildSeconds,seconds);
+    const p=seconds>=buildSeconds ? idle : pose(t);
+    if(seconds<buildSeconds) {
+      p.angle*=1-settle;
+      p.blink=Math.max(bump(seconds,.72,.11),bump(seconds,4.7,.11),bump(seconds,9.24,.11));
+    }
+    const sway=mix(rad*(1.1*Math.sin(seconds*3-.6)+.66*Math.sin(seconds*5.5)),idle.sway,settle);
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,size,size);
     ctx.save();
@@ -350,7 +379,7 @@
     stroke('M995 235 Q1020 302 917 418','#4a4829',6);
     stroke('M960 141 Q980 115 1001 108','#44472a',6);
     branch();
-    rotate(982,121,rad*(2.2*Math.sin(t*1.57)+.95*Math.sin(t*3.93)));
+    rotate(982,121,rad*(2.2*Math.sin(seconds*1.57)+.95*Math.sin(seconds*3.93)));
     leaves();
     ctx.restore();
     ctx.save();
@@ -360,45 +389,42 @@
     const active=reeds.findIndex(r=>t>=r.start && t<r.start+3);
     if(active>=0)layReed(reeds[active],t,tip,active%3===1);
     if(t>=54){
-      const from=ctx.getTransform().inverse().transformPoint(bill(p));
       const slack=1-ease(54,57,t);
-      const path='M'+from.x+' '+from.y+' C'+(from.x-58)+' '+(from.y+137)+' 374 468 258 468'+
-        ' C126 468 30 550 30 649 C30 763 144 831 268 831 C386 831 487 772 573 761';
+      const {wave,taut}=idle;
+      const low=831+13*Math.sin(3*wave-.8)-41*taut;
+      const side=32+29*taut+8*Math.sin(3*wave);
+      const mid=463-24*taut+11*Math.sin(3*wave+.8);
+      const path='M'+tip.x+' '+tip.y+' C'+(tip.x-58)+' '+(tip.y+137)+' 374 '+mid+' 258 '+mid+
+        ' C126 '+mid+' '+side+' '+(mid+82)+' '+side+' '+(mid+181)+
+        ' C'+side+' '+(low-68)+' 144 '+low+' 268 '+low+' C386 '+low+' 487 772 573 761';
       ctx.globalAlpha=1-slack;
       stroke(path,'#063e39',7);
       stroke(path,'#168170',1.5);
     }
     ctx.restore();
     feet(p,t);
-    drawBird(p,t);
+    drawBird(p,seconds);
   }
   let running=!reduced.matches, visible=true, frame=0, last=0, elapsed=0;
   function step(now){
     if(!last)last=now;
     if(now-last>=32){
-      elapsed=Math.min(duration*1000,elapsed+Math.min(now-last,200));
+      elapsed+=now-last;
       last=now;
       draw(elapsed/1000);
-      if(elapsed>=duration*1000){
-        running=false;
-        sync();
-        return;
-      }
     }
     frame=requestAnimationFrame(step);
   }
   function sync(){
     cancelAnimationFrame(frame);
     last=0;
-    const done=elapsed>=duration*1000;
-    const action=done?'Replay':running?'Pause':'Play';
+    const action=running?'Pause':'Play';
     control.setAttribute('aria-label',action+' weaverbird animation');
     control.title=control.getAttribute('aria-label');
-    control.dataset.state=done?'ended':running?'playing':'paused';
+    control.dataset.state=running?'playing':'paused';
     if(running && visible && !document.hidden)frame=requestAnimationFrame(step);
   }
   function reveal(){
-    if(elapsed>=duration*1000)elapsed=0;
     draw(elapsed/1000);
     scene.classList.add('animated');
   }
