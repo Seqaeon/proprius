@@ -1,71 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proprius Technologies · Own your software</title>
-<meta name="description" content="Proprius builds custom replacements for the software subscriptions your company rents, owned by your company from day one.">
-<style>
-:root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --brand:#0f766e; --brand2:#115e59; --accent:#f59e0b; }
-* { box-sizing:border-box }
-body { margin:0; font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fff }
-a { color:var(--brand) }
-.wrap { max-width:1100px; margin:0 auto; padding:0 24px }
-header.top { position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5 }
-header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px }
-.logo { font-weight:800; font-size:20px; color:var(--ink); text-decoration:none; letter-spacing:-.01em }
-.logo span { color:var(--brand) }
-nav a { margin-left:22px; color:var(--muted); text-decoration:none; font-size:15px }
-nav a.cta { color:#fff; background:var(--brand); padding:8px 16px; border-radius:8px }
-.hero { background:linear-gradient(160deg,#ecfdf5 0%,#f8fafc 60%); padding:88px 0 72px }
-.hero h1 { font-size:46px; line-height:1.12; margin:0 0 18px; letter-spacing:-.02em; max-width:820px }
-.hero p.lead { font-size:20px; color:var(--muted); max-width:720px; margin:0 0 28px }
-.btn { display:inline-block; padding:13px 22px; border-radius:10px; text-decoration:none; font-weight:600; margin:0 10px 10px 0 }
-.btn.primary { background:var(--brand); color:#fff } .btn.primary:hover { background:var(--brand2) }
-.btn.ghost { border:1px solid var(--line); color:var(--ink); background:#fff }
-section { padding:72px 0 }
-section.alt { background:var(--bg) }
-h2 { font-size:32px; margin:0 0 10px; letter-spacing:-.01em }
-.sub { color:var(--muted); max-width:760px; margin:0 0 36px }
-.grid { display:grid; gap:20px }
-.g3 { grid-template-columns:repeat(3,1fr) } .g2 { grid-template-columns:repeat(2,1fr) }
-.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px }
-.card h3 { margin:0 0 8px; font-size:19px }
-.card p { margin:0; color:var(--muted); font-size:16px }
-.product { border-top:4px solid var(--brand) }
-.product.law { border-top-color:#1e3a8a }
-.product ul { padding-left:20px; margin:12px 0 0; color:var(--muted); font-size:16px }
-.product li { margin:6px 0 }
-video { width:100%; border-radius:12px; border:1px solid var(--line); background:#000 }
-.vcap { font-size:14px; color:var(--muted); margin-top:8px }
-.steps { counter-reset:s } .step { position:relative; padding-left:56px }
-.step::before { counter-increment:s; content:counter(s); position:absolute; left:20px; top:22px; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center }
-.price { font-size:28px; font-weight:800; margin:6px 0 }
-.contact { background:var(--ink); color:#e2e8f0 }
-.contact h2 { color:#fff } .contact .sub { color:#cbd5e1 }
-.contact .card { background:#1e293b; border-color:#334155 } .contact .card p, .contact .card h3 { color:#e2e8f0 }
-.contact a { color:#5eead4 }
-footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px solid var(--line) }
-@media (max-width:860px){ .g3,.g2 { grid-template-columns:1fr } .hero h1 { font-size:34px } nav a:not(.cta) { display:none } }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proprius Technologies | Yours by Design.</title>
+<meta name="description" content="Yours, Down to the Source. Proprius builds software around your business. You own the code, data and hosting account from day one.">
+<meta name="theme-color" content="#fff9ed">
+<meta property="og:title" content="Proprius | Yours, Down to the Source.">
+<meta property="og:description" content="Custom business software you own, built in Nigeria.">
+<meta property="og:image" content="https://seqaeon.github.io/proprius/brand/social.png">
+<meta property="og:url" content="https://seqaeon.github.io/proprius/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" sizes="32x32" href="brand/icon-32.png">
+<link rel="icon" type="image/svg+xml" href="brand/proprius-mark-primary.svg">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="preload" href="brand/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 <header class="top"><div class="wrap">
-  <a class="logo" href="#">Proprius<span>.</span></a>
-  <nav><a href="#why">Why own</a><a href="#replace">What we build</a><a href="#how">How it works</a><a href="#built">Built so far</a><a href="#pricing">Pricing</a><a class="cta" href="#contact">Talk to us</a></nav>
+  <a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 193 1384 636" role="img"><title>Proprius · Yours by Design.</title><g fill="#075951"><path id="nest" fill-rule="evenodd" d="M96 502C110 352 260 274 420 386C419 434 354 469 273 491C166 519 119 578 144 650C162 585 219 557 314 531C403 506 453 465 435 402C462 432 473 466 474 502C458 566 370 615 287 552Q263 558 245 568C312 641 412 644 471 555C445 698 294 777 166 698V774L96 813V563C114 475 256 383 378 423C397 390 369 385 334 380C245 363 125 425 96 502ZM168 656C225 699 323 702 387 632C306 668 227 657 182 625Q171 638 168 656Z"/></g><g id="weaver"><path fill="#ffad12" d="M306 228C325 203 358 201 382 221Q394 231 405 255Q431 273 496 359C473 360 449 347 434 339L478 404L461 411L417 353Q407 345 387 340C346 329 317 301 317 256Z"/><path d="M366 328L387 337Q391 345 382 350L376 356Q383 358 386 366Q367 360 347 363Q352 352 365 354L374 345ZM393 337L418 350Q420 355 414 360L402 372Q412 376 414 386C399 375 389 375 372 377Q378 366 391 367L403 355Z" fill="#ffad12"/><path fill="#091321" d="M266 249Q280 233 306 228Q320 232 317 256Q295 245 266 249Z"/><circle fill="#091321" cx="342.5" cy="231" r="7.3"/></g><g fill="#091321"><g fill-rule="evenodd"><path d="M531 377H605C690 377 690 496 605 496H574V551H531ZM574 413V460H603C634 460 634 413 603 413Z"/>
+<path id="r" d="M678 420H716V441Q730 410 765 421L759 458Q718 445 718 487V551H678Z"/>
+<path d="M830 417A69 68 0 1 0 830.01 417ZM830 453A29 32 0 1 1 829.99 453Z"/>
+<path d="M908 420H946V437C974 395 1042 419 1042 485S976 571 948 537V591H908ZM976 454A29 31 0 1 1 975.99 454Z"/>
+<path d="M1051 420H1090V441Q1103 410 1138 421L1131 458Q1091 445 1091 487V551H1051Z"/>
+<circle cx="1167" cy="384" r="23"/><path d="M1147 420H1187V551H1147Z"/>
+<path d="M1202 420H1242V493C1242 528 1287 528 1287 493V420H1327V495C1327 575 1202 575 1202 495Z"/>
+<path d="M1444 433L1428 459C1414 445 1376 442 1378 454C1379 466 1447 460 1447 509C1447 555 1382 570 1335 535L1354 507C1373 526 1407 527 1407 515C1407 500 1339 508 1339 459C1339 414 1406 404 1444 433Z"/></g></g><g fill="#075951"><path transform="translate(530 701) scale(0.097587)" d="M261.0 0.0V-328.2L11 -745H174.8L362.0 -424.3H303.6L489.9 -745.0H653.6L404.7 -329.0V0.0ZM1003.3 12.0Q923.1 12.0 857.2 -24.9Q791.4 -61.8 752.4 -126.2Q713.3 -190.5 713.3 -272.4Q713.3 -354.9 752.3 -418.8Q791.3 -482.6 857.0 -519.6Q922.8 -556.5 1003.3 -556.5Q1083.8 -556.5 1149.2 -519.6Q1214.5 -482.8 1253.4 -418.9Q1292.3 -355.1 1292.3 -272.4Q1292.3 -190.4 1253.2 -126.0Q1214.0 -61.7 1148.7 -24.8Q1083.4 12.0 1003.3 12.0ZM1003.3 -114.0Q1046.3 -114.0 1078.7 -134.2Q1111.2 -154.4 1129.9 -190.3Q1148.6 -226.3 1148.6 -272.4Q1148.6 -318.5 1129.9 -353.9Q1111.2 -389.3 1078.7 -409.9Q1046.3 -430.5 1003.3 -430.5Q960.3 -430.5 927.5 -409.9Q894.6 -389.3 875.8 -353.9Q857.0 -318.5 857.0 -272.4Q857.0 -226.3 875.8 -190.3Q894.6 -154.4 927.5 -134.2Q960.3 -114.0 1003.3 -114.0ZM1594.4 12.0Q1529.9 12.0 1483.5 -16.2Q1437.1 -44.4 1412.7 -94.9Q1388.3 -145.3 1388.3 -212.4V-544.5H1527.0V-224.0Q1527.0 -191.2 1540.3 -166.3Q1553.5 -141.5 1577.8 -127.7Q1602.1 -114.0 1632.9 -114.0Q1664.5 -114.0 1688.5 -127.8Q1712.4 -141.6 1725.7 -166.8Q1739.1 -191.9 1739.1 -225.5V-544.5H1877.8V0.0H1747.6V-107.4L1756.9 -86.4Q1737.9 -37.0 1694.9 -12.5Q1651.9 12.0 1594.4 12.0ZM2006.3 0.0V-544.5H2136.5V-420.0L2126.5 -438.1Q2144.7 -502.4 2185.7 -526.5Q2226.8 -550.6 2283.5 -550.6H2315.8V-428.9H2268.8Q2213.3 -428.9 2179.2 -395.0Q2145.0 -361.2 2145.0 -299.4V0.0ZM2607.1 12.0Q2519.1 12.0 2453.8 -30.0Q2388.6 -71.9 2364.3 -143.2L2467.2 -191.9Q2488.5 -147.1 2525.4 -121.5Q2562.2 -95.9 2607.1 -95.9Q2641.5 -95.9 2660.9 -110.5Q2680.3 -125.1 2680.3 -150.3Q2680.3 -164.8 2672.8 -174.5Q2665.3 -184.2 2652.0 -191.5Q2638.6 -198.8 2620.9 -203.6L2530.3 -229.0Q2462.3 -248.3 2426.7 -290.1Q2391.2 -332.0 2391.2 -388.8Q2391.2 -439.2 2416.9 -476.7Q2442.6 -514.2 2488.7 -535.4Q2534.8 -556.5 2594.1 -556.5Q2672.3 -556.5 2732.0 -519.3Q2791.8 -482.1 2816.5 -414.8L2712.6 -366.2Q2699.4 -401.8 2667.0 -423.1Q2634.5 -444.3 2593.6 -444.3Q2562.2 -444.3 2544.2 -430.7Q2526.1 -417.0 2526.1 -393.9Q2526.1 -380.5 2533.3 -370.4Q2540.5 -360.4 2554.7 -353.2Q2569.0 -346.1 2588.1 -340.4L2675.4 -314.4Q2742.9 -294.5 2779.0 -254.1Q2815.1 -213.7 2815.1 -155.4Q2815.1 -105.5 2788.9 -67.9Q2762.7 -30.4 2716.3 -9.2Q2669.9 12.0 2607.1 12.0ZM3414.0 12.0Q3356.1 12.0 3307.4 -10.2Q3258.7 -32.3 3229.8 -75.0L3243.5 -103.0V0.0H3113.3V-757.0H3252.0V-438.1L3230.7 -466.7Q3258.4 -509.2 3306.0 -532.9Q3353.5 -556.5 3414.9 -556.5Q3492.6 -556.5 3555.1 -518.7Q3617.5 -480.9 3654.2 -416.7Q3690.8 -352.4 3690.8 -272.2Q3690.8 -193.1 3654.6 -128.3Q3618.4 -63.5 3555.9 -25.8Q3493.4 12.0 3414.0 12.0ZM3398.2 -114.0Q3442.0 -114.0 3475.5 -134.2Q3509.1 -154.4 3528.1 -190.3Q3547.1 -226.1 3547.1 -272.2Q3547.1 -318.5 3528.1 -353.9Q3509.1 -389.3 3475.5 -409.9Q3442.0 -430.5 3398.2 -430.5Q3356.0 -430.5 3322.7 -410.3Q3289.4 -390.1 3270.7 -354.2Q3252.0 -318.4 3252.0 -272.2Q3252.0 -226.1 3270.7 -190.3Q3289.4 -154.4 3322.7 -134.2Q3356.0 -114.0 3398.2 -114.0ZM3871.2 220.0Q3848.4 220.0 3826.8 216.2Q3805.2 212.5 3788.3 203.9V88.9Q3801.7 92.4 3820.2 95.3Q3838.7 98.3 3854.7 98.3Q3899.4 98.3 3919.5 77.8Q3939.5 57.3 3953.5 26.5L3990.0 -57.8L3988.0 58.3L3750.0 -544.5H3899.0L4062.0 -106.1H4007.9L4170.8 -544.5H4320.1L4084.4 53.6Q4063.3 107.0 4032.5 144.5Q4001.6 182.1 3961.6 201.0Q3921.6 220.0 3871.2 220.0ZM4602.3 0.0V-745.0H4845.6Q4964.8 -745.0 5052.9 -697.4Q5141.0 -649.8 5189.4 -565.8Q5237.8 -481.9 5237.8 -372.6Q5237.8 -264.2 5189.4 -179.8Q5141.0 -95.4 5052.9 -47.7Q4964.8 0.0 4845.6 0.0ZM4746.0 -126.0H4849.0Q4923.6 -126.0 4978.3 -156.5Q5033.0 -187.1 5063.2 -242.6Q5093.5 -298.0 5093.5 -373.4Q5093.5 -448.7 5063.2 -503.7Q5032.9 -558.7 4978.3 -588.8Q4923.8 -619.0 4849.0 -619.0H4746.0ZM5602.5 12.0Q5517.3 12.0 5453.8 -26.2Q5390.3 -64.4 5355.3 -129.2Q5320.3 -194.1 5320.3 -273.4Q5320.3 -355.2 5356.4 -419.0Q5392.6 -482.8 5454.0 -519.6Q5515.5 -556.5 5592.8 -556.5Q5656.7 -556.5 5706.0 -535.8Q5755.3 -515.2 5789.5 -478.3Q5823.6 -441.3 5841.4 -393.3Q5859.3 -345.2 5859.3 -289.6Q5859.3 -274.5 5857.9 -259.5Q5856.4 -244.4 5852.7 -233.1H5437.1V-337.1H5774.1L5708.3 -288.4Q5718.2 -333.2 5705.6 -368.2Q5693.0 -403.2 5663.6 -423.6Q5634.3 -444.0 5592.8 -444.0Q5552.1 -444.0 5521.9 -424.0Q5491.7 -403.9 5476.2 -365.5Q5460.7 -327.1 5464.0 -272.4Q5459.9 -223.7 5476.5 -186.8Q5493.0 -149.9 5526.1 -129.5Q5559.1 -109.0 5604.2 -109.0Q5647.0 -109.0 5677.2 -126.8Q5707.5 -144.6 5724.8 -174.7L5836.4 -121.2Q5820.4 -81.8 5786.1 -51.7Q5751.8 -21.6 5705.1 -4.8Q5658.3 12.0 5602.5 12.0ZM6176.1 12.0Q6088.1 12.0 6022.8 -30.0Q5957.6 -71.9 5933.3 -143.2L6036.2 -191.9Q6057.5 -147.1 6094.4 -121.5Q6131.2 -95.9 6176.1 -95.9Q6210.5 -95.9 6229.9 -110.5Q6249.3 -125.1 6249.3 -150.3Q6249.3 -164.8 6241.8 -174.5Q6234.3 -184.2 6221.0 -191.5Q6207.6 -198.8 6189.9 -203.6L6099.3 -229.0Q6031.3 -248.3 5995.7 -290.1Q5960.2 -332.0 5960.2 -388.8Q5960.2 -439.2 5985.9 -476.7Q6011.6 -514.2 6057.7 -535.4Q6103.8 -556.5 6163.1 -556.5Q6241.3 -556.5 6301.0 -519.3Q6360.8 -482.1 6385.5 -414.8L6281.6 -366.2Q6268.4 -401.8 6236.0 -423.1Q6203.5 -444.3 6162.6 -444.3Q6131.2 -444.3 6113.2 -430.7Q6095.1 -417.0 6095.1 -393.9Q6095.1 -380.5 6102.3 -370.4Q6109.5 -360.4 6123.7 -353.2Q6138.0 -346.1 6157.1 -340.4L6244.4 -314.4Q6311.9 -294.5 6348.0 -254.1Q6384.1 -213.7 6384.1 -155.4Q6384.1 -105.5 6357.9 -67.9Q6331.7 -30.4 6285.3 -9.2Q6238.9 12.0 6176.1 12.0ZM6492.3 0.0V-544.5H6631.0V0.0ZM6492.3 -601.0V-745.0H6631.0V-601.0ZM7025.2 220.0Q6963.4 220.0 6910.5 199.6Q6857.7 179.2 6819.9 142.9Q6782.2 106.6 6765.0 57.4L6893.5 10.2Q6905.2 48.2 6940.3 71.1Q6975.3 94.0 7024.9 94.0Q7063.7 94.0 7092.8 79.7Q7121.9 65.4 7138.0 37.7Q7154.1 10.1 7154.1 -27.8V-151.9L7180.5 -119.7Q7152.5 -71.8 7106.9 -48.0Q7061.2 -24.1 7001.3 -24.1Q6925.5 -24.1 6865.5 -58.9Q6805.5 -93.6 6771.4 -154.2Q6737.3 -214.9 6737.3 -291.6Q6737.3 -368.4 6771.4 -428.2Q6805.5 -487.9 6864.5 -522.2Q6923.6 -556.5 6998.8 -556.5Q7058.7 -556.5 7104.1 -532.0Q7149.5 -507.5 7180.5 -459.1L7162.6 -425.3V-544.5H7292.8V-27.8Q7292.8 43.8 7258.2 100.0Q7223.5 156.2 7163.5 188.1Q7103.5 220.0 7025.2 220.0ZM7019.8 -151.0Q7059.9 -151.0 7090.0 -168.6Q7120.1 -186.1 7137.1 -217.5Q7154.1 -248.8 7154.1 -289.9Q7154.1 -331.0 7136.6 -362.8Q7119.2 -394.5 7089.1 -412.5Q7059.0 -430.5 7019.8 -430.5Q6979.5 -430.5 6948.0 -412.5Q6916.4 -394.5 6898.7 -362.8Q6881.0 -331.2 6881.0 -289.9Q6881.0 -249.6 6898.7 -218.3Q6916.4 -187.0 6947.9 -169.0Q6979.3 -151.0 7019.8 -151.0ZM7421.3 0.0V-544.5H7551.5V-437.1L7542.2 -458.1Q7561.3 -507.5 7604.3 -532.0Q7647.2 -556.5 7704.7 -556.5Q7765.9 -556.5 7812.3 -530.5Q7858.6 -504.5 7884.7 -458.1Q7910.8 -411.8 7910.8 -350.3V0.0H7772.1V-319.0Q7772.1 -353.6 7758.8 -378.2Q7745.6 -402.9 7721.6 -416.7Q7697.7 -430.5 7666.5 -430.5Q7635.4 -430.5 7611.0 -416.7Q7586.7 -402.9 7573.4 -378.1Q7560.0 -353.4 7560.0 -319.0V0.0ZM8095.1 0.0V-144.0H8234.6V0.0Z"/></g></svg></a>
+  <button id="toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#why">Why own</a><a href="#replace">What we build</a><a href="#how">How it works</a><a href="#built">Demos</a><a href="#pricing">Pricing</a><a class="cta" href="#contact">Talk to us <span aria-hidden="true">↗</span></a></nav>
 </div></header>
-
+<main>
 <div class="hero"><div class="wrap">
-  <h1>Own your software. Stop renting it one seat at a time.</h1>
-  <p class="lead">Proprius Technologies builds custom replacements for the third-party software your company pays for every month, and new tools for the work no product covers. Each system is shaped around how your team works, and the code, the data and the hosting account belong to you from the first day.</p>
-  <a class="btn primary" href="#contact">Tell us what you rent</a><a class="btn ghost" href="#built">See what we have built</a>
+  <div class="copy">
+    <h1>Yours, Down <br>to the <em>Source.</em></h1>
+    <p class="lead">We build software around the way your business works. You own the code, the data and the hosting account from day one.</p>
+    <div class="actions"><a class="primary" href="#contact">Talk to the founders <span aria-hidden="true">↗</span></a>
+    <a class="watch" href="#demos"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 9.5L21 15 12 20.5Z" fill="currentColor"/></svg>Watch a demo</a></div>
+  </div>
+  <div class="weaver" aria-hidden="true">
+    <img src="brand/weaverbird.webp" width="1254" height="1254" fetchpriority="high" alt="">
+    <svg viewBox="0 0 1254 1254"><path class="thread" pathLength="100" d="M605 367 C544 524 372 452 244 457 C102 461 17 540 23 630 C35 790 221 860 411 811 C527 781 596 723 711 786"/></svg>
+  </div>
 </div></div>
-
 <section id="why"><div class="wrap">
-  <h2>Why companies choose to own their software</h2>
-  <p class="sub">Most companies rent a stack of tools, each billed per user, each built for an average customer somewhere else. The bill grows with every hire and every price rise, while staff fill the gaps with spreadsheets and chat groups.</p>
+  <div class="intro"><h2>Build to Own.</h2>
+  <p class="sub">A weaverbird builds its home strand by strand. Our work starts the same way, with the details of your business. You can change what we build, maintain it yourself or hand it to another team.</p></div>
   <div class="grid g3">
-    <div class="card"><h3>Subscriptions stop compounding</h3><p>You pay once to build and a flat monthly fee to maintain, however many people you add. Hosting is billed at cost in your name.</p></div>
+    <div class="card"><h3>One fee for your team</h3><p>You pay once to build and a flat monthly fee to maintain, however many people you add. Hosting is billed at cost in your name.</p></div>
     <div class="card"><h3>Shaped around your work</h3><p>Your workflows, your approvals, your local rules and your reports. When the business changes, the software changes with it.</p></div>
     <div class="card"><h3>Yours to keep</h3><p>The code, the database and the hosting account are registered to your company. Leave with 30 days' notice and keep everything.</p></div>
   </div>
@@ -86,7 +68,7 @@ footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px soli
 
 <section id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">Every system is assembled from foundations we have already built and tested: secure sign-in, permissions, document handling, workflows, notifications, billing and a permanent record of every change. Building on them makes a custom system quicker and cheaper to deliver than starting from nothing.</p>
+  <p class="sub">We reuse tested components for sign-in, approvals, document handling and billing. That leaves more time to tailor the software to your team.</p>
   <div class="grid g2 steps">
     <div class="card step"><h3>Software review</h3><p>We list what you rent, what it costs per year and where your staff work around it, then agree which subscriptions to replace first and what owning them saves.</p></div>
     <div class="card step"><h3>Build on proven foundations</h3><p>We tailor the system to your workflows and set it up in a hosting account in your company's name, with your branding and your existing data imported.</p></div>
@@ -96,8 +78,8 @@ footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px soli
 </div></section>
 
 <section class="alt" id="built"><div class="wrap">
-  <h2>Built so far</h2>
-  <p class="sub">We started in Nigeria with professional firms, where dollar-billed software charged per user is hardest to justify and generic products fit local rules worst. Two systems are built, and two accounting firms are piloting the first.</p>
+  <h2>See the software at work</h2>
+  <p class="sub">Our first systems serve accounting and law firms in Nigeria. Explore each one through a walkthrough using fictional clients.</p>
   <div class="grid g2">
     <div class="card product">
       <h3>For accounting and audit firms</h3>
@@ -122,11 +104,11 @@ footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px soli
       </ul>
     </div>
   </div>
-  <div class="grid g2" style="margin-top:28px">
-    <div><video controls preload="none" poster="media/accounting-poster.jpg"><source src="media/accounting-walkthrough.mp4" type="video/mp4"></video>
-      <p class="vcap">Accounting: an accountant's month, from client documents to an approved VAT return and an audit file (11 minutes, fictional clients)</p></div>
-    <div><video controls preload="none" poster="media/law-poster.jpg"><source src="media/law-walkthrough.mp4" type="video/mp4"></video>
-      <p class="vcap">Law: a managing partner's morning, from the court diary to conflicts, fee notes and trust money (5 minutes, fictional clients)</p></div>
+  <div class="grid g2" id="demos" style="margin-top:28px">
+    <div><video aria-label="Accounting walkthrough" controls preload="none" poster="media/accounting-poster.jpg"><source src="media/accounting-walkthrough.mp4" type="video/mp4"></video>
+      <p class="vcap">Follow an accountant’s month, from client documents to an approved VAT return and an audit file (11 minutes, fictional clients)</p></div>
+    <div><video aria-label="Legal practice walkthrough" controls preload="none" poster="media/law-poster.jpg"><source src="media/law-walkthrough.mp4" type="video/mp4"></video>
+      <p class="vcap">Follow a managing partner’s morning, from the court diary to conflicts, fee notes and trust money (5 minutes, fictional clients)</p></div>
   </div>
   <p class="vcap">Short on time? Watch the <a href="media/proprius-5min-walkthrough.mp4">five-minute walkthrough</a>.</p>
 </div></section>
@@ -155,14 +137,28 @@ footer { padding:28px 0; color:var(--muted); font-size:14px; border-top:1px soli
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Talk to the founders who build it</h2>
-  <p class="sub">Send us the list of software your company rents, and we will tell you what owning it would cost. When something needs changing later, you speak directly to us.</p>
+  <h2>We Build. You Own.</h2>
+  <p class="sub">Tell us which software bills keep growing or which task still takes hours. We’ll show you what a system of your own could cost. You’ll speak directly with the founders.</p>
   <div class="grid g2">
     <div class="card"><h3>Pearse Jim, co-founder</h3><p>Builds and maintains your system.<br><a href="tel:+2349060041736">+234 906 004 1736</a> · <a href="https://wa.me/2349060041736">WhatsApp</a><br><a href="mailto:pearsejim01@gmail.com">pearsejim01@gmail.com</a></p></div>
     <div class="card"><h3>Joshua Adekunle, co-founder</h3><p>Leads setup, training and day-to-day support.<br><a href="tel:+2347082164452">+234 708 216 4452</a> · <a href="https://wa.me/2347082164452">WhatsApp</a><br><a href="mailto:adekunlejoshua501@gmail.com">adekunlejoshua501@gmail.com</a></p></div>
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Proprius Technologies · Starting in Lagos, Nigeria</div></footer>
+</main>
+<footer><div class="wrap"><a href="#top"><img src="brand/proprius-lockup-primary.svg" alt="Proprius. Yours by Design."></a><span>© 2026 Proprius Technologies · Nigeria</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const button=document.querySelector('#toggle');
+function menu(open){
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'Close':'Menu';
+}
+button.onclick=()=>menu(button.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click', e=>{if (!button.contains(e.target)) menu(false)});
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape' && button.getAttribute('aria-expanded')==='true') {menu(false);button.focus()}
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))menu(false)});
+</script>
 </body>
 </html>
