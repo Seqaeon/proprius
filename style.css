@@ -35,7 +35,7 @@ h1 em{font:italic 1.11em/.95 Georgia,'Liberation Serif',serif;letter-spacing:-.0
 .weaver.animated canvas{display:block}
 .motion{position:absolute;right:0;bottom:32px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #07595159;border-radius:50%;color:var(--green);background:#fff9edeb;cursor:pointer}
 .motion:hover{background:var(--green);color:white}
-.motion[hidden],.motion[data-state="playing"] .play,.motion[data-state="paused"] .pause{display:none}
+.motion[hidden],.motion:not([data-state="paused"]) .play,.motion:not([data-state="playing"]) .pause,.motion:not([data-state="ended"]) .replay{display:none}
 @media(prefers-reduced-motion:no-preference){
   .primary,.cta{transition:background .2s}
 }
