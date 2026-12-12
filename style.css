@@ -29,14 +29,14 @@ h1 em{font:italic 1.11em/.95 Georgia,'Liberation Serif',serif;letter-spacing:-.0
 .watch{display:flex;align-items:center;gap:9px}
 .watch svg{width:28px;height:28px;color:var(--green)}
 .weaver{width:52%;position:absolute;right:-3.8%;top:0;pointer-events:none}
-.weaver img,.weaver svg{width:100%;height:auto;display:block}
-.weaver svg{position:absolute;inset:0;overflow:visible}
-.thread{stroke:var(--gold);stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:12 102;stroke-dashoffset:13;opacity:0}
+.weaver img,.weaver canvas{width:100%;height:auto;display:block}
+.weaver canvas{display:none;position:absolute;inset:0}
+.weaver.animated img{visibility:hidden}
+.weaver.animated canvas{display:block}
+.motion{position:absolute;right:0;bottom:32px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #07595159;border-radius:50%;color:var(--green);background:#fff9edeb;cursor:pointer}
+.motion:hover{background:var(--green);color:white}
+.motion[hidden],.motion[data-state="playing"] .play,.motion[data-state="paused"] .pause{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .thread{animation:weave 3.7s ease-in-out .12s both}
-  @keyframes weave{0%{opacity:0;stroke-dashoffset:13}12%,82%{opacity:1}100%{opacity:0;stroke-dashoffset:-101}}
-  .hero:has(.watch:hover) .thread{animation:again 2.4s ease-out both}
-  @keyframes again{0%{opacity:0;stroke-dashoffset:13}10%,75%{opacity:1}100%{opacity:0;stroke-dashoffset:-101}}
   .primary,.cta{transition:background .2s}
 }
 section{padding:88px 0}
